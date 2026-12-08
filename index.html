@@ -1,178 +1,223 @@
-<!doctype html>
-<html lang="hi">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="PRAFUL YouTube Search - search and watch YouTube videos.">
-<title>PRAFUL YOUTUBE</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151e30;--line:#2a3650;--muted:#aab5ca;--accent:#765cff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f8fc;font:15px/1.5 system-ui,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0b1020ee;border-bottom:1px solid var(--line);padding:15px max(16px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(12px)}
-.brand{font-weight:900;font-size:22px;letter-spacing:-.5px}.brand span{color:#9b8aff}
-main{max-width:1100px;margin:28px auto;padding:0 16px}
-h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}.intro{color:var(--muted);margin:0 0 20px}
-.search{display:flex;gap:9px;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:16px}
-.search input{flex:1;min-width:0;background:#0b1324;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font-size:16px;outline:none}
-button{border:0;border-radius:11px;padding:11px 17px;background:var(--accent);color:white;font-weight:750;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:15px 1px 5px;scrollbar-width:thin}
-.category{white-space:nowrap;background:#172238;border:1px solid var(--line);color:#e8eaff;padding:9px 14px;border-radius:999px}
-.category:hover,.category.active{background:var(--accent);border-color:var(--accent);color:white}
-.hint{color:var(--muted);font-size:13px;margin:10px 2px 20px}
-.status{color:var(--muted);min-height:24px;margin:14px 2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}
-.player{position:relative;aspect-ratio:16/9;background:#05070d;overflow:hidden}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.thumb-button{display:block;position:relative;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#05070d;overflow:hidden}
-.thumb-button img{display:block;width:100%;height:100%;object-fit:cover}
-.play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:46px;border-radius:14px;background:#e62117;display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 4px 20px #0008}
-.thumb-label{position:absolute;left:10px;bottom:9px;background:#000b;color:#fff;border-radius:7px;padding:4px 8px;font-size:12px}
-.player:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}
-.player:fullscreen iframe{width:100%;height:100%}
-.info{padding:12px}.title{font-weight:750;line-height:1.4}.channel,.duration{font-size:13px;color:var(--muted);margin-top:6px}
-.more-wrap{text-align:center;padding:24px 0 100px}
-.theme-toggle{background:#26334d;border:1px solid var(--line);padding:9px 13px}
-.data-toggle{background:#26334d;border:1px solid var(--line);padding:9px 13px}
-.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-body.light{color-scheme:light;--bg:#f3f5fb;--panel:#fff;--line:#d8deeb;--muted:#5f6b80;color:#172033}
-body.light header{background:#ffffffed}
-body.light .search input{background:#f6f8fc;color:#172033}
-body.light .category{background:#e9edf7;color:#26334d}
-body.light .category.active,body.light .category:hover{background:var(--accent);color:white}
-body.light .theme-toggle,body.light .data-toggle{background:#e9edf7;color:#26334d}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:4px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#101827f5;border-top:1px solid var(--line);backdrop-filter:blur(12px)}
-.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;background:transparent;color:#cbd4e7;font-size:12px}
-.bottom-nav button.active{color:#b7aaff;background:#28304a;border-radius:12px}
-body.light .bottom-nav{background:#fffffff2}
-body.light .bottom-nav button{color:#58647a}
-body.light .bottom-nav button.active{color:#5b43d6;background:#eeeaff}
-.profile-panel{display:none;margin:18px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center}
-.profile-panel.show{display:block}
-.profile-avatar{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--accent);font-size:30px;font-weight:900}
-@media(max-width:520px){header{padding:12px 15px}.brand{font-size:19px}main{margin:20px auto;padding-bottom:80px}.search{padding:9px}.search button{padding:10px 13px}.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
-<link rel="manifest" href="./manifest.json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b18">
+  <meta name="description" content="PRAFUL SOCIAL - Connect, share and explore.">
+  <title>PRAFUL SOCIAL</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand">▶ PRAFUL <span>YOUTUBE</span></div><div class="toolbar"><button id="dataToggle" class="data-toggle" type="button">📶 Data Saver: ON</button><button id="themeToggle" class="theme-toggle" type="button">☀️ Light</button></div></header>
-<main>
-<h1>YouTube Video Search</h1>
-<p class="intro">YouTube par jo bhi search karna ho, yahan likhiye.</p>
-<form class="search" id="searchForm">
-<input id="searchInput" type="search" placeholder="Search anything... e.g. Gujarati comedy, songs, cricket" autocomplete="off" required>
-<button id="searchButton" type="submit">Search</button>
-</form>
-<nav class="categories" id="categories" aria-label="Video categories">
-<button class="category active" type="button" data-query="trending">🔥 Trending</button>
-<button class="category" type="button" data-query="Gujarati">ગુજરાતી</button>
-<button class="category" type="button" data-query="Hindi">हिंदी</button>
-<button class="category" type="button" data-query="comedy">😂 Comedy</button>
-<button class="category" type="button" data-query="music">🎵 Music</button>
-<button class="category" type="button" data-query="gaming">🎮 Gaming</button>
-<button class="category" type="button" data-query="cricket">🏏 Cricket</button>
-<button class="category" type="button" data-query="movies">🎬 Movies</button>
-<button class="category" type="button" data-query="travel">✈️ Travel</button>
-<button class="category" type="button" data-query="technology">📱 Technology</button>
-</nav>
-<p class="hint">1 minute se 8 ghante tak ke videos • Data Saver mein pehle sirf chhota thumbnail load hota hai; video tap karne par chalega.</p>
-<div class="status" id="status" role="status">Trending videos load ho rahe hain...</div>
-<section class="profile-panel" id="profilePanel">
-<div class="profile-avatar">P</div><h2 style="margin:0 0 5px">PRAFUL YOUTUBE</h2>
-<p class="intro" style="margin:0">Welcome! Search and watch YouTube videos here.</p>
-<p class="hint">Guest mode • No account or sign-in required</p><button type="button" id="backToVideos">Back to Videos</button>
-</section>
-<section class="grid" id="videoGrid"></section>
-<div class="more-wrap"><button id="loadMore" type="button" hidden>Load More Videos</button></div>
-</main>
-<nav class="bottom-nav" aria-label="Main navigation">
-<button type="button" class="active" data-nav="home"><span>⌂</span><span>Home</span></button>
-<button type="button" data-nav="search"><span>⌕</span><span>Search</span></button>
-<button type="button" data-nav="categories"><span>▦</span><span>Categories</span></button>
-<button type="button" data-nav="profile"><span>●</span><span>Profile</span></button>
-</nav>
-<script>
-const API='https://praful-social-api.bambhaniyapraful7.workers.dev/videos';
-const $=id=>document.getElementById(id);
-const form=$('searchForm'),input=$('searchInput'),statusBox=$('status'),grid=$('videoGrid');
-const searchButton=$('searchButton'),moreButton=$('loadMore');
-const categoryButtons=[...document.querySelectorAll('.category')];
-const themeToggle=$('themeToggle'),dataToggle=$('dataToggle');
-const profilePanel=$('profilePanel'),backToVideos=$('backToVideos');
-const navButtons=[...document.querySelectorAll('.bottom-nav button')];
-let dataSaver=true,currentQuery='trending',nextPageToken='',loading=false,seen=new Set(),requestNumber=0;
 
-themeToggle.addEventListener('click',()=>{const light=document.body.classList.toggle('light');themeToggle.textContent=light?'🌙 Dark':'☀️ Light';});
-dataToggle.addEventListener('click',()=>{dataSaver=!dataSaver;dataToggle.textContent=dataSaver?'📶 Data Saver: ON':'📶 Data Saver: OFF';statusBox.textContent=dataSaver?'Data Saver ON: video tap karne par hi load hoga.':'Data Saver OFF: thumbnail standard quality mein load honge.';});
-function setNavActive(name){navButtons.forEach(b=>b.classList.toggle('active',b.dataset.nav===name));}
-function showVideos(){profilePanel.classList.remove('show');grid.style.display='grid';$('status').style.display='';document.querySelector('.more-wrap').style.display='';}
-navButtons.forEach(button=>button.addEventListener('click',()=>{
-const page=button.dataset.nav;setNavActive(page);
-if(page==='home'){showVideos();searchVideos('trending');window.scrollTo({top:0,behavior:'smooth'});}
-else if(page==='search'){showVideos();input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});}
-else if(page==='categories'){showVideos();$('categories').scrollIntoView({behavior:'smooth',block:'center'});}
-else{profilePanel.classList.add('show');grid.style.display='none';$('status').style.display='none';document.querySelector('.more-wrap').style.display='none';profilePanel.scrollIntoView({behavior:'smooth',block:'center'});}
-}));
-backToVideos.addEventListener('click',()=>{showVideos();setNavActive('home');window.scrollTo({top:0,behavior:'smooth'});});
-function setActiveCategory(query){categoryButtons.forEach(b=>b.classList.toggle('active',b.dataset.query.toLowerCase()===query.toLowerCase()));}
-function durationText(seconds){const n=Math.max(0,Number(seconds)||0),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`;}
-function makePlayer(video,player,button){
-const frame=document.createElement('iframe');
-const params=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',modestbranding:'1'});
-frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?'+params.toString();
-frame.title=video.title||'YouTube video';frame.loading='eager';
-frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-player.replaceChildren(frame);
-}
-function addVideo(video){
-if(!video||!video.id||seen.has(video.id))return false;seen.add(video.id);
-const card=document.createElement('article');card.className='card';
-const player=document.createElement('div');player.className='player';
-const thumb=document.createElement('button');thumb.type='button';thumb.className='thumb-button';
-thumb.setAttribute('aria-label','Play '+(video.title||'YouTube video'));
-const img=document.createElement('img');
-img.src='https://i.ytimg.com/vi/'+encodeURIComponent(video.id)+'/mqdefault.jpg';
-img.alt=video.title||'Video thumbnail';img.loading='lazy';img.decoding='async';
-img.onerror=()=>{img.src='https://i.ytimg.com/vi/'+encodeURIComponent(video.id)+'/hqdefault.jpg';};
-const play=document.createElement('span');play.className='play-icon';play.textContent='▶';
-const label=document.createElement('span');label.className='thumb-label';label.textContent='Tap to play';
-thumb.append(img,play,label);thumb.addEventListener('click',()=>makePlayer(video,player,thumb),{once:true});
-player.appendChild(thumb);
-const info=document.createElement('div');info.className='info';
-const title=document.createElement('div');title.className='title';title.textContent=video.title||'YouTube video';
-const channel=document.createElement('div');channel.className='channel';channel.textContent=video.channel||'YouTube creator';
-const duration=document.createElement('div');duration.className='duration';duration.textContent='Duration: '+durationText(video.durationSeconds);
-info.append(title,channel,duration);card.append(player,info);grid.appendChild(card);return true;
-}
-async function searchVideos(query,loadMore=false){
-if(loading)return;
-if(!loadMore){showVideos();currentQuery=query.trim()||'trending';nextPageToken='';seen=new Set();grid.replaceChildren();moreButton.hidden=true;setActiveCategory(currentQuery);if(input.value.trim()!==currentQuery)input.value=currentQuery==='trending'?'':currentQuery;}
-if(loadMore&&!nextPageToken)return;
-loading=true;const thisRequest=++requestNumber;
-searchButton.disabled=true;moreButton.disabled=true;categoryButtons.forEach(b=>b.disabled=true);
-statusBox.textContent=loadMore?'Aur videos load ho rahe hain...':`“${currentQuery}” search ho raha hai...`;
-try{
-let url=API+'?category='+encodeURIComponent(currentQuery);if(loadMore&&nextPageToken)url+='&pageToken='+encodeURIComponent(nextPageToken);
-const response=await fetch(url);const data=await response.json();
-if(!response.ok)throw new Error(data.details||data.error||'YouTube search failed');
-if(thisRequest!==requestNumber)return;
-const videos=Array.isArray(data.videos)?data.videos:[];let added=0;videos.forEach(v=>{if(addVideo(v))added++;});
-nextPageToken=data.nextPageToken||'';statusBox.textContent=added?`${added} videos mil gaye. Search: ${currentQuery}`:'Is search ke liye videos nahi mile. Dusra word search karein.';
-moreButton.hidden=!nextPageToken;
-}catch(err){if(thisRequest===requestNumber)statusBox.textContent='Error: '+(err.message||'Videos load nahi hue. Internet/API check karein.');}
-finally{if(thisRequest===requestNumber){loading=false;searchButton.disabled=false;moreButton.disabled=false;categoryButtons.forEach(b=>b.disabled=false);}}
-}
-form.addEventListener('submit',e=>{e.preventDefault();searchVideos(input.value);});
-categoryButtons.forEach(b=>b.addEventListener('click',()=>searchVideos(b.dataset.query)));
-moreButton.addEventListener('click',()=>searchVideos(currentQuery,true));
-searchVideos('trending');
-</script>
-<script>
-if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(error=>console.error('Service Worker error:',error));});}
-</script>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home')">
+    <span class="brand-icon">P</span>
+    PRAFUL <b>SOCIAL</b>
+  </a>
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" placeholder="Search people and posts...">
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn" onclick="showPage('notifications')" title="Notifications">♧</button>
+    <button class="avatar small-avatar" onclick="showPage('profile')">P</button>
+  </div>
+</header>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-title">MENU</div>
+    <button class="nav-item active" data-page="home" onclick="showPage('home')">⌂ <span>Home</span></button>
+    <button class="nav-item" data-page="explore" onclick="showPage('explore')">⌕ <span>Explore</span></button>
+    <button class="nav-item" data-page="reels" onclick="showPage('reels')">▷ <span>Reels</span></button>
+    <button class="nav-item" data-page="messages" onclick="showPage('messages')">✉ <span>Messages</span></button>
+    <button class="nav-item" data-page="notifications" onclick="showPage('notifications')">♡ <span>Notifications</span></button>
+    <button class="nav-item" data-page="saved" onclick="showPage('saved')">⚑ <span>Saved</span></button>
+
+    <div class="sidebar-title second-title">ACCOUNT</div>
+    <button class="nav-item" data-page="profile" onclick="showPage('profile')">◎ <span>My Profile</span></button>
+    <button class="nav-item" data-page="settings" onclick="showPage('settings')">⚙ <span>Settings</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="mini-logo">P</div>
+      <div><b>PRAFUL SOCIAL</b><small>Connect your world</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section id="home" class="page active-page">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">YOUR SOCIAL WORLD</p>
+          <h1>Welcome to <span>PRAFUL SOCIAL</span></h1>
+          <p class="muted">Discover moments. Share happiness. Connect together.</p>
+        </div>
+        <div class="welcome-icon">✦</div>
+      </div>
+
+      <div class="stories-section">
+        <div class="section-heading">
+          <h2>Stories</h2>
+          <span class="muted">Your daily moments</span>
+        </div>
+        <div class="stories">
+          <button class="story add-story" onclick="document.getElementById('postText').focus()">
+            <span>＋</span><small>Your Story</small>
+          </button>
+          <div class="story"><div class="story-ring">A</div><small>Alex</small></div>
+          <div class="story"><div class="story-ring pink">S</div><small>Sara</small></div>
+          <div class="story"><div class="story-ring orange">R</div><small>Rahul</small></div>
+          <div class="story"><div class="story-ring blue">M</div><small>Maya</small></div>
+        </div>
+      </div>
+
+      <div class="composer card">
+        <div class="composer-top">
+          <div class="avatar">P</div>
+          <textarea id="postText" placeholder="What's happening? Share your thoughts..."></textarea>
+        </div>
+        <div class="composer-bottom">
+          <span class="muted">✦ Share a moment with everyone</span>
+          <button class="primary-btn" id="publishBtn">＋ Publish</button>
+        </div>
+      </div>
+
+      <div class="section-heading feed-heading">
+        <h2>Latest Posts</h2>
+        <span class="live-label">● LIVE FEED DEMO</span>
+      </div>
+
+      <div id="feed">
+        <article class="post card">
+          <div class="post-header">
+            <div class="avatar purple">A</div>
+            <div class="post-user"><b>Alex Morgan</b><small>@alexmorgan · 2 hours ago</small></div>
+            <button class="more-btn">•••</button>
+          </div>
+          <p class="post-text">Beautiful moments make beautiful memories. Enjoy every little thing in life! ✨</p>
+          <img class="post-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="Beautiful mountain landscape">
+          <div class="post-stats"><span>❤️ <b class="like-count">128</b> likes</span><span>24 comments</span></div>
+          <div class="post-actions">
+            <button class="like-btn" onclick="toggleLike(this)">♡ Like</button>
+            <button onclick="commentPost()">◯ Comment</button>
+            <button onclick="sharePost()">↗ Share</button>
+            <button class="save-btn" onclick="toggleSave(this)">⚑ Save</button>
+          </div>
+        </article>
+
+        <article class="post card">
+          <div class="post-header">
+            <div class="avatar orange">R</div>
+            <div class="post-user"><b>Rahul Patel</b><small>@rahul · 5 hours ago</small></div>
+            <button class="more-btn">•••</button>
+          </div>
+          <p class="post-text">Keep learning, keep growing. Your journey is your own! 🚀</p>
+          <div class="quote-image">
+            <span>YOUR FUTURE</span>
+            <strong>STARTS<br>WITH YOU.</strong>
+            <small>NEVER STOP GROWING ✦</small>
+          </div>
+          <div class="post-stats"><span>❤️ <b class="like-count">86</b> likes</span><span>12 comments</span></div>
+          <div class="post-actions">
+            <button class="like-btn" onclick="toggleLike(this)">♡ Like</button>
+            <button onclick="commentPost()">◯ Comment</button>
+            <button onclick="sharePost()">↗ Share</button>
+            <button class="save-btn" onclick="toggleSave(this)">⚑ Save</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="explore" class="page">
+      <div class="page-title"><p class="eyebrow">DISCOVER SOMETHING NEW</p><h1>Explore <span>✦</span></h1></div>
+      <div class="explore-grid">
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Nature"><b>#Nature</b></div>
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600" alt="People"><b>#People</b></div>
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600" alt="Technology"><b>#Technology</b></div>
+        <div class="explore-card"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" alt="Events"><b>#Events</b></div>
+      </div>
+    </section>
+
+    <section id="reels" class="page">
+      <div class="page-title"><p class="eyebrow">SHORT VIDEOS</p><h1>Reels <span>▷</span></h1></div>
+      <div class="empty-state"><div>▷</div><h2>Reels are coming soon</h2><p>Video feed will be connected in the next development step.</p></div>
+    </section>
+
+    <section id="messages" class="page">
+      <div class="page-title"><p class="eyebrow">STAY CONNECTED</p><h1>Messages <span>✉</span></h1></div>
+      <div class="empty-state"><div>✉</div><h2>Messages coming soon</h2><p>Private messaging will be added with secure accounts.</p></div>
+    </section>
+
+    <section id="notifications" class="page">
+      <div class="page-title"><p class="eyebrow">YOUR UPDATES</p><h1>Notifications <span>♡</span></h1></div>
+      <div class="empty-state"><div>♡</div><h2>You're all caught up!</h2><p>Your notifications will appear here.</p></div>
+    </section>
+
+    <section id="saved" class="page">
+      <div class="page-title"><p class="eyebrow">YOUR COLLECTION</p><h1>Saved Posts <span>⚑</span></h1></div>
+      <div id="savedPosts" class="empty-state"><div>⚑</div><h2>No saved posts yet</h2><p>Save posts to find them here.</p></div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="page-title"><p class="eyebrow">YOUR SPACE</p><h1>My Profile</h1></div>
+      <div class="profile-card card">
+        <div class="profile-cover"></div>
+        <div class="profile-details">
+          <div class="avatar profile-avatar">P</div>
+          <h2>Praful</h2>
+          <p class="muted">@praful · New member</p>
+          <p>Welcome to my social world! ✨</p>
+          <div class="profile-stats"><span><b id="myPostCount">0</b> Posts</span><span><b>0</b> Followers</span><span><b>0</b> Following</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="page-title"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings ⚙</h1></div>
+      <div class="card settings-card">
+        <h3>Appearance</h3>
+        <p class="muted">Premium dark theme is enabled.</p>
+        <button class="secondary-btn" onclick="alert('More settings will be added in a future update.')">⚙ More Settings</button>
+        <hr>
+        <h3>About</h3>
+        <p>PRAFUL SOCIAL · Version 1.0 Demo</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="rightbar">
+    <div class="card trend-card">
+      <h3>🔥 Trending</h3>
+      <div class="trend"><b>#PrafulSocial</b><small>Discover our community</small></div>
+      <div class="trend"><b>#Photography</b><small>Creative moments</small></div>
+      <div class="trend"><b>#Technology</b><small>What's new</small></div>
+      <div class="trend"><b>#Lifestyle</b><small>Daily inspiration</small></div>
+    </div>
+    <div class="card suggestion-card">
+      <h3>✦ Community</h3>
+      <p>Meet new people and discover amazing content.</p>
+      <span class="community-dot">● Community preview</span>
+    </div>
+    <div class="footer-note">© 2026 PRAFUL SOCIAL<br>Made for connection ✦</div>
+  </aside>
+
+</div>
+
+<nav class="mobile-nav">
+  <button onclick="showPage('home')">⌂<small>Home</small></button>
+  <button onclick="showPage('explore')">⌕<small>Explore</small></button>
+  <button onclick="showPage('reels')">▷<small>Reels</small></button>
+  <button onclick="showPage('messages')">✉<small>Chat</small></button>
+  <button onclick="showPage('profile')">◎<small>Profile</small></button>
+</nav>
+
+<script src="app.js"></script>
 </body>
 </html>
